@@ -824,7 +824,7 @@ namespace Oxide.Plugins {
             buildingBlock.SendNetworkUpdate();
             buildingBlock.UpdateSkin();
             if (customPlayer.BuildingSkinColors.TryGetValue(skin, out uint color)) {
-                buildingBlock.SetCustomColour(Convert.ToUInt32(color));
+                buildingBlock.SetColorId(Convert.ToUInt32(color));
             }
             buildingBlock.ResetUpkeepTime();
             buildingBlock.GetBuilding()?.Dirty();
@@ -853,7 +853,7 @@ namespace Oxide.Plugins {
                 buildingBlock.SendNetworkUpdate();
                 buildingBlock.UpdateSkin();
                 if (customPlayer.BuildingSkinColors.TryGetValue(newSkin, out uint newColor)) {
-                    buildingBlock.SetCustomColour(Convert.ToUInt32(newColor));
+                    buildingBlock.SetColorId(Convert.ToUInt32(newColor));
                 }
                 buildingBlock.ResetUpkeepTime();
                 buildingBlock.GetBuilding()?.Dirty();
@@ -881,7 +881,7 @@ namespace Oxide.Plugins {
                 buildingBlock.SendNetworkUpdate();
                 buildingBlock.UpdateSkin();
                 if (customPlayer.BuildingSkinColors.TryGetValue(newSkin, out uint newColor)) {
-                    buildingBlock.SetCustomColour(Convert.ToUInt32(newColor));
+                    buildingBlock.SetColorId(Convert.ToUInt32(newColor));
                 }
                 buildingBlock.ResetUpkeepTime();
                 buildingBlock.GetBuilding()?.Dirty();
@@ -1311,9 +1311,12 @@ namespace Oxide.Plugins {
             }
 
             public void RenderEntityNameUi(BaseEntity entity) {
+                Vector3 pos = entity.transform.position;
+                String posString = "(" + pos.x.ToString() + ", " + pos.y.ToString() + ", " + pos.z.ToString() + ")";
+
                 CuiHelper.DestroyUi(_customPlayer.BasePlayer, PanelNames.EntityName);
                 CuiElementContainer pageContainer = CreateElementContainer("Hud", PanelNames.EntityName, "0 0 0 0",  "0 0.4", "0.48 0.6", false);
-                CreateLabel(ref pageContainer, PanelNames.EntityName, "1 1 1 1", entity.ShortPrefabName, 12, "0 0", "1 1", TextAnchor.MiddleRight);
+                CreateLabel(ref pageContainer, PanelNames.EntityName, "1 1 1 1", entity.ShortPrefabName + " " + posString, 12, "0 0", "1 1", TextAnchor.MiddleRight);
 
                 CuiHelper.AddUi(_customPlayer.BasePlayer, pageContainer);
                 OpenPanels.Add(PanelNames.EntityName);
